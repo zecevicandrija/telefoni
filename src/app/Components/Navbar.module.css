@@ -1,6 +1,4 @@
-/* Navbar.module.css */
-
-/* Osiguraj da imaš font Orbitron importovan u globalnom CSS-u ili Layout-u */
+/* Navbar.module.css - Light Mode */
 
 .navbar {
   position: fixed;
@@ -13,14 +11,14 @@
   border-bottom: 1px solid transparent;
 }
 
-/* Scrolled State - Glassmorphism */
+/* Scrolled State - Light Glassmorphism */
 .navbar.scrolled {
-  height: 70px; /* Malo se smanji kad skroluješ */
-  background: rgba(5, 5, 5, 0.85);
+  height: 70px;
+  background: rgba(255, 255, 255, 0.9); /* Bela prozirna pozadina */
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05); /* Soft tamna senka */
 }
 
 .navContainer {
@@ -39,51 +37,57 @@
   align-items: center;
   gap: 0.8rem;
   text-decoration: none;
-  z-index: 101; /* Iznad menija ako zatreba */
+  z-index: 101;
 }
 
 .logoIconWrapper {
   width: 40px;
   height: 40px;
-  background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.02));
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  /* Svetla pozadina za ikonicu */
+  background: #f4f6f8;
+  border: 1px solid rgba(0, 0, 0, 0.05);
   border-radius: 8px;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #00f2ff;
-  font-size: 1.2rem;
-  box-shadow: 0 0 15px rgba(0, 242, 255, 0.15);
+  color: #0072ff; /* Tech Blue */
+  transition: all 0.3s ease;
+}
+
+.logoLink:hover .logoIconWrapper {
+    background: #0072ff;
+    color: white;
 }
 
 .logoText {
   font-family: 'Orbitron', sans-serif;
   font-size: 1.4rem;
   font-weight: 700;
-  color: white;
+  color: #111111; /* Tamna boja teksta */
   letter-spacing: -0.5px;
 }
 
 .logoAccent {
-  color: #00f2ff;
+  color: #0072ff; /* Plavi akcenat */
 }
 
 /* ===== DESKTOP MENU ===== */
 .desktopMenu {
   display: flex;
   gap: 2.5rem;
-  background: rgba(255, 255, 255, 0.03);
+  /* Suptilna siva "pilula" */
+  background: rgba(0, 0, 0, 0.03);
   padding: 0.8rem 2rem;
   border-radius: 50px;
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(0, 0, 0, 0.05);
   backdrop-filter: blur(5px);
 }
 
 .navLink {
   position: relative;
   text-decoration: none;
-  color: #a0a0a0;
-  font-family: 'Inter', sans-serif; /* Tekstualni font */
+  color: #555555; /* Tamno siva */
+  font-family: 'Inter', sans-serif;
   font-size: 0.9rem;
   font-weight: 600;
   letter-spacing: 0.5px;
@@ -97,13 +101,12 @@
   left: 0;
   width: 0%;
   height: 2px;
-  background: #00f2ff;
-  box-shadow: 0 0 10px #00f2ff;
+  background: #0072ff; /* Plava linija */
   transition: width 0.3s ease;
 }
 
 .navLink:hover {
-  color: white;
+  color: #0072ff; /* Hover boja teksta */
 }
 
 .navLink:hover .linkUnderline {
@@ -123,18 +126,24 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.7rem 1.5rem;
-  background: white;
-  color: black;
+  /* Crno dugme za kontrast na belom headeru */
+  background: #111111; 
+  color: white;
   font-weight: 700;
   font-family: 'Orbitron', sans-serif;
   text-decoration: none;
-  /* Tech shape - odsečen ugao */
   clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
   overflow: hidden;
+  transition: transform 0.2s;
+}
+
+.ctaButton:hover {
+    transform: translateY(-2px);
 }
 
 .ctaIcon {
-  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
 }
 
 .ctaGlow {
@@ -143,7 +152,7 @@
   left: -100%;
   width: 50%;
   height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.8), transparent);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
   transform: skewX(-20deg);
   animation: shine 3s infinite;
 }
@@ -155,12 +164,12 @@
 }
 
 .menuToggle {
-  display: none; /* Sakriveno na desktopu */
+  display: none;
   background: none;
   border: none;
-  color: white;
-  font-size: 1.8rem;
+  color: #111111; /* Crna ikonica za meni */
   cursor: pointer;
+  padding: 5px;
 }
 
 /* ===== MOBILE MENU OVERLAY ===== */
@@ -170,22 +179,22 @@
   left: 0;
   width: 100vw;
   height: 100vh;
-  background-color: #050505;
+  background-color: #ffffff; /* Bela pozadina */
   z-index: 999;
   display: flex;
   flex-direction: column;
 }
 
-/* Background grid identican kao na Hero.js */
 .menuGrid {
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
+  /* Tamna mreža na beloj pozadini */
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    linear-gradient(rgba(0, 0, 0, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
   background-size: 50px 50px;
   mask-image: radial-gradient(circle at center, black 40%, transparent 90%);
   pointer-events: none;
@@ -209,22 +218,22 @@
 }
 
 .closeBtn {
-  background: rgba(255, 255, 255, 0.1);
+  background: #f0f0f0; /* Svetlo sivo dugme */
   border: none;
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  color: white;
-  font-size: 1.5rem;
+  color: #111;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: background 0.3s;
+  transition: all 0.3s;
 }
 
 .closeBtn:active {
-  background: #bd00ff;
+  background: #0072ff;
+  color: white;
 }
 
 .mobileLinks {
@@ -239,8 +248,8 @@
   justify-content: space-between;
   text-decoration: none;
   padding-bottom: 1.5rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-  color: white;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05); /* Svetla linija */
+  color: #111;
 }
 
 .mobileLinkContent {
@@ -251,33 +260,32 @@
 
 .mobileLinkNumber {
   font-family: 'Orbitron', sans-serif;
-  color: #00f2ff;
+  color: #0072ff;
   font-size: 0.9rem;
 }
 
 .mobileLinkText {
   font-size: 2rem;
   font-weight: 700;
-  font-family: 'Orbitron', sans-serif; /* Brutalan tech font za linkove */
+  font-family: 'Orbitron', sans-serif;
   letter-spacing: -1px;
   text-transform: uppercase;
-  color: #cccccc;
+  color: #333; /* Tamno siva */
   transition: color 0.3s, transform 0.3s;
 }
 
 .mobileLink:active .mobileLinkText {
-  color: white;
+  color: #0072ff;
   transform: translateX(10px);
 }
 
 .mobileArrow {
-  font-size: 1.5rem;
-  color: #333;
+  color: #ccc;
   transition: color 0.3s;
 }
 
 .mobileLink:active .mobileArrow {
-  color: #00f2ff;
+  color: #0072ff;
 }
 
 .mobileFooter {
@@ -296,13 +304,13 @@
   display: block;
   font-family: 'Orbitron', sans-serif;
   font-size: 2rem;
-  color: white;
+  color: #111; /* Crni telefon */
   text-decoration: none;
   margin-bottom: 0.5rem;
 }
 
 .subText {
-  color: #444 !important;
+  color: #888 !important;
   text-transform: none;
   letter-spacing: 0 !important;
 }
@@ -314,7 +322,7 @@
   }
   
   .ctaButton {
-    display: none; /* Sakrivamo veliki dugme na mobile, imamo ga u meniju */
+    display: none;
   }
 
   .menuToggle {

@@ -2,8 +2,8 @@
 
 import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { IoMdStar, IoMdQuote } from 'react-icons/io';
-import { FiCheckCircle } from 'react-icons/fi';
+// Lucide ikonice umesto react-icons da izbegnemo greske
+import { Star, Quote, CheckCircle } from 'lucide-react';
 import styles from './Testimonijali.module.css';
 
 export default function Testimonijali() {
@@ -115,13 +115,13 @@ export default function Testimonijali() {
               <div className={styles.cardGlow}></div>
               
               {/* Quote Icon Background */}
-              <IoMdQuote className={styles.bgQuote} />
+              <Quote className={styles.bgQuote} />
 
               <div className={styles.cardHeader}>
                 <div className={styles.avatarWrapper}>
                   <img src={item.avatar} alt={item.name} className={styles.avatar} />
                   <div className={styles.verifiedBadge}>
-                    <FiCheckCircle />
+                    <CheckCircle size={14} strokeWidth={3} />
                   </div>
                 </div>
                 <div>
@@ -129,7 +129,7 @@ export default function Testimonijali() {
                   <div className={styles.ratingRow}>
                     <div className={styles.stars}>
                       {[...Array(item.rating)].map((_, starIndex) => (
-                        <IoMdStar key={starIndex} />
+                        <Star key={starIndex} size={14} fill="#ffd700" color="#ffd700" />
                       ))}
                     </div>
                     <span className={styles.date}>{item.date}</span>
@@ -139,7 +139,7 @@ export default function Testimonijali() {
 
               <div className={styles.divider}></div>
 
-              <p className={styles.comment}>{item.comment}</p>
+              <p className={styles.comment}>"{item.comment}"</p>
             </motion.div>
           ))}
         </div>

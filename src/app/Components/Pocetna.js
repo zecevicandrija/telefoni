@@ -3,14 +3,12 @@
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { IoMdPhonePortrait } from 'react-icons/io';
-import Navbar from './Navbar';
 import Hero from './Hero';
 import Stats from './Stats';
 import KakoRadi from './KakoRadi';
 import Testimonijali from './Testimonijali';
 import KupitiProdati from './KupitiProdati';
 import CTA from './CTA';
-import Footer from './Footer';
 import styles from './Pocetna.module.css';
 
 // Loading Component
@@ -78,8 +76,6 @@ export default function Pocetna() {
 
   return (
     <div className={styles.container}>
-      <Navbar />
-
       {/* Mouse follower effect */}
       <motion.div
         className={styles.mouseFollower}
@@ -101,7 +97,7 @@ export default function Pocetna() {
       <Testimonijali />
       <KupitiProdati />
       <CTA />
-      <Footer />
     </div>
   );
 }
+

@@ -1,11 +1,13 @@
 'use client';
 
 import { useRef } from 'react';
+import { useRouter } from 'next/navigation';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { FiArrowRight, FiSmartphone, FiDollarSign, FiCpu } from 'react-icons/fi';
+import { FiArrowRight, FiSmartphone, FiDollarSign, FiCpu, FiShield } from 'react-icons/fi';
 import styles from './Hero.module.css';
 
 export default function Hero() {
+  const router = useRouter();
   const targetRef = useRef(null);
   // Definiše opseg skrolovanja za targetRef: od početka elementa do kraja elementa
   const { scrollYProgress } = useScroll({
@@ -80,7 +82,7 @@ export default function Hero() {
           </motion.p>
 
           <motion.div variants={itemVariants} className={styles.buttonGroup}>
-            <button className={styles.primaryBtn}>
+            <button className={styles.primaryBtn} onClick={() => router.push('/kolekcija')}>
               <span>POGLEDAJ PONUDU</span>
               <div className={styles.btnGlow}></div>
             </button>
@@ -119,7 +121,7 @@ export default function Hero() {
           transition={{ duration: 1, delay: 0.2 }}
         >
           <div className={styles.circleBackdrop}></div>
-          
+
           {/* Glavni Telefon (Floating Card Representation) */}
           <motion.div
             className={styles.phoneCard}
@@ -141,8 +143,24 @@ export default function Hero() {
                 <div className={styles.notch}></div>
               </div>
               <div className={styles.screenContent}>
-                <div className={styles.widget1}></div>
-                <div className={styles.widget2}></div>
+                <div className={styles.widget1}>
+                  <img
+                    src="/Assets/logo.png"
+                    alt="Tehnokrug Logo"
+                    className={styles.widgetLogo}
+                  />
+                </div>
+                <div className={styles.widget2}>
+                  <div className={styles.marketingWidget}>
+                    <div className={styles.marketingIcon}>
+                      <FiShield />
+                    </div>
+                    <div className={styles.marketingContent}>
+                      <span className={styles.marketingLabel}>Prodaj&Kupuj</span>
+                      <span className={styles.marketingValue}>PAMETNO</span>
+                    </div>
+                  </div>
+                </div>
                 <div className={styles.priceTag}>
                   <span>iPhone 17 Pro</span>
                   <strong>1299€</strong>
@@ -158,7 +176,7 @@ export default function Hero() {
             animate={{ y: [0, -20, 0] }}
             transition={{ duration: 4, repeat: Infinity, delay: 1 }}
           >
-            <FiCpu />
+            <FiShield />
           </motion.div>
 
           <motion.div
@@ -171,7 +189,7 @@ export default function Hero() {
 
         </motion.div>
       </div>
-      
+
       {/* Scroll Indicator */}
       <motion.div
         className={styles.scrollIndicator}

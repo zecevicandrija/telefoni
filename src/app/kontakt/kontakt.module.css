@@ -1,0 +1,496 @@
+/* kontakt.module.css */
+
+.kontaktSection {
+    position: relative;
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 120px 2rem 4rem 2rem;
+    background-color: #ffffff;
+}
+
+/* ===== Animated Background ===== */
+
+.bgGrid {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image:
+        linear-gradient(rgba(0, 0, 0, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
+    background-size: 50px 50px;
+    mask-image: radial-gradient(circle at center, black 40%, transparent 80%);
+    z-index: 1;
+}
+
+.bgGlow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80vw;
+    height: 80vw;
+    background: radial-gradient(circle, rgba(0, 114, 255, 0.05) 0%, rgba(189, 0, 255, 0.03) 40%, transparent 70%);
+    filter: blur(80px);
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* ===== Container ===== */
+
+.container {
+    max-width: 1200px;
+    width: 100%;
+    z-index: 2;
+}
+
+/* ===== Header ===== */
+
+.header {
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    background: rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #555555;
+    margin-bottom: 1.5rem;
+    backdrop-filter: blur(10px);
+}
+
+.badgeDot {
+    width: 8px;
+    height: 8px;
+    background-color: #0072ff;
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgba(0, 114, 255, 0.5);
+}
+
+.title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    line-height: 1.1;
+    font-weight: 900;
+    color: #111111;
+    margin-bottom: 1.5rem;
+    letter-spacing: -1px;
+}
+
+.gradientText {
+    background: linear-gradient(135deg, #0072ff 0%, #00c6ff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    color: #555;
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.6;
+    font-family: 'Montserrat', sans-serif;
+}
+
+/* ===== Cards Grid ===== */
+
+.cardsGrid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 4rem;
+}
+
+.contactCard {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 24px;
+    padding: 2rem;
+    text-align: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+}
+
+.contactCard:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 50px rgba(0, 114, 255, 0.1);
+    border-color: rgba(0, 114, 255, 0.2);
+}
+
+.cardIcon {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #0072ff 0%, #00c6ff 100%);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    color: white;
+    font-size: 1.5rem;
+    box-shadow: 0 10px 25px rgba(0, 114, 255, 0.25);
+}
+
+.cardTitle {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #111;
+    margin-bottom: 0.75rem;
+}
+
+.cardText {
+    font-size: 0.95rem;
+    color: #444;
+    line-height: 1.6;
+    margin-bottom: 0.5rem;
+}
+
+.cardText a {
+    color: #0072ff;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s;
+}
+
+.cardText a:hover {
+    color: #0056cc;
+}
+
+.cardSubtext {
+    font-size: 0.85rem;
+    color: #777;
+    line-height: 1.5;
+}
+
+.cardLink {
+    display: inline-block;
+    margin-top: 0.75rem;
+    font-size: 0.9rem;
+    color: #0072ff;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s;
+}
+
+.cardLink:hover {
+    color: #0056cc;
+    transform: translateX(5px);
+}
+
+/* Schedule List */
+.scheduleList {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.scheduleItem {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: #444;
+    padding: 0.3rem 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.scheduleItem:last-child {
+    border-bottom: none;
+}
+
+.closed {
+    color: #e74c3c;
+    font-weight: 600;
+}
+
+/* ===== Email Section ===== */
+
+.emailSection {
+    margin-bottom: 4rem;
+}
+
+.sectionTitle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #111;
+    margin-bottom: 0.75rem;
+}
+
+.sectionIcon {
+    color: #0072ff;
+}
+
+.sectionSubtitle {
+    text-align: center;
+    color: #666;
+    font-size: 0.95rem;
+    margin-bottom: 2rem;
+}
+
+.emailGrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+}
+
+.emailCard {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 20px;
+    padding: 1.5rem;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.emailCard:hover {
+    box-shadow: 0 15px 40px rgba(0, 114, 255, 0.1);
+    border-color: rgba(0, 114, 255, 0.2);
+}
+
+.emailIconWrapper {
+    width: 50px;
+    height: 50px;
+    min-width: 50px;
+    background: rgba(0, 114, 255, 0.1);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #0072ff;
+    font-size: 1.3rem;
+}
+
+.iconOrange {
+    background: rgba(243, 156, 18, 0.1);
+    color: #f39c12;
+}
+
+.iconPurple {
+    background: rgba(142, 68, 173, 0.1);
+    color: #8e44ad;
+}
+
+.emailContent h4 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #111;
+    margin-bottom: 0.25rem;
+}
+
+.emailContent p {
+    font-size: 0.8rem;
+    color: #777;
+    margin-bottom: 0.35rem;
+}
+
+.emailContent a {
+    font-size: 0.9rem;
+    color: #0072ff;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s;
+}
+
+.emailContent a:hover {
+    color: #0056cc;
+}
+
+/* ===== CTA Box ===== */
+
+.ctaBox {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(135deg, #0072ff 0%, #00c6ff 100%);
+    border-radius: 24px;
+    padding: 2.5rem 3rem;
+    color: white;
+    box-shadow: 0 20px 50px rgba(0, 114, 255, 0.3);
+}
+
+.ctaContent h3 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+}
+
+.ctaContent p {
+    font-size: 0.95rem;
+    opacity: 0.9;
+    max-width: 400px;
+}
+
+.ctaButton {
+    position: relative;
+    padding: 1rem 2.5rem;
+    background: #111;
+    color: white;
+    font-weight: 700;
+    font-size: 1rem;
+    border: none;
+    cursor: pointer;
+    overflow: hidden;
+    border-radius: 14px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    white-space: nowrap;
+}
+
+.ctaButton:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+}
+
+.btnGlow {
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transform: skewX(-20deg);
+    animation: shine 3s infinite;
+}
+
+@keyframes shine {
+    0% {
+        left: -100%;
+    }
+
+    20% {
+        left: 200%;
+    }
+
+    100% {
+        left: 200%;
+    }
+}
+
+/* ===== Responsive ===== */
+
+@media (max-width: 1024px) {
+    .kontaktSection {
+        padding: 100px 1.5rem 3rem;
+    }
+
+    .cardsGrid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.25rem;
+    }
+
+    .emailGrid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .ctaBox {
+        flex-direction: column;
+        text-align: center;
+        gap: 1.5rem;
+        padding: 2rem;
+    }
+
+    .ctaContent p {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .kontaktSection {
+        padding: 100px 1rem 2rem;
+    }
+
+    .header {
+        margin-bottom: 3rem;
+    }
+
+    .title {
+        font-size: 2rem;
+    }
+
+    .subtitle {
+        font-size: 0.95rem;
+    }
+
+    .cardsGrid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .contactCard {
+        padding: 1.5rem;
+    }
+
+    .cardIcon {
+        width: 50px;
+        height: 50px;
+        font-size: 1.25rem;
+    }
+
+    .emailGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .emailCard {
+        padding: 1.25rem;
+    }
+
+    .sectionTitle {
+        font-size: 1.25rem;
+    }
+
+    .ctaBox {
+        padding: 1.5rem;
+        border-radius: 20px;
+    }
+
+    .ctaContent h3 {
+        font-size: 1.2rem;
+    }
+
+    .ctaContent p {
+        font-size: 0.9rem;
+    }
+
+    .ctaButton {
+        width: 100%;
+        padding: 1rem;
+    }
+
+    .bgGrid {
+        background-size: 40px 40px;
+        mask-image: radial-gradient(circle at center, black 50%, transparent 100%);
+    }
+}
+
+@media (max-width: 480px) {
+    .scheduleItem {
+        flex-direction: column;
+        text-align: center;
+        gap: 0.2rem;
+    }
+}

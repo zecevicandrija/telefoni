@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FiMenu, FiX, FiPhone, FiCpu, FiRepeat, FiShoppingBag, FiChevronRight } from 'react-icons/fi';
+import { Menu, X, Phone, Cpu, Repeat, ShoppingBag, ChevronRight } from 'lucide-react';
 import styles from './Navbar.module.css';
 
 export default function Navbar() {
@@ -18,13 +18,12 @@ export default function Navbar() {
   }, []);
 
   const navLinks = [
-    { name: 'KUPI', href: '#kupi', icon: <FiShoppingBag /> },
-    { name: 'PRODAJ', href: '#prodaj', icon: <FiCpu /> },
-    { name: 'KAKO RADI', href: '#kako-radi', icon: <FiRepeat /> },
-    { name: 'KONTAKT', href: '#kontakt', icon: <FiPhone /> },
+    { name: 'KUPI', href: '/kolekcija', icon: <ShoppingBag size={20} /> },
+    { name: 'PRODAJ', href: '/prodaj', icon: <Cpu size={20} /> },
+    { name: 'KAKO RADI', href: '#kako-radi', icon: <Repeat size={20} /> },
+    { name: 'KONTAKT', href: '/kontakt', icon: <Phone size={20} /> },
   ];
 
-  // Agresivnije "Tech" animacije
   const menuVariants = {
     closed: {
       opacity: 0,
@@ -56,11 +55,11 @@ export default function Navbar() {
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
       >
         <div className={styles.navContainer}>
-          
+
           {/* LOGO */}
-          <a href="#" className={styles.logoLink}>
+          <a href="/" className={styles.logoLink}>
             <div className={styles.logoIconWrapper}>
-              <FiCpu />
+              <Cpu size={24} />
             </div>
             <div className={styles.logoText}>
               tehno<span className={styles.logoAccent}>KRUG</span>
@@ -79,26 +78,26 @@ export default function Navbar() {
 
           {/* RIGHT ACTIONS */}
           <div className={styles.actionsWrapper}>
-            
-            {/* CTA BUTTON (Desktop only visuals mainly) */}
-            <motion.a 
-              href="tel:+381601234567" 
+
+            {/* CTA BUTTON */}
+            <motion.a
+              href="tel:+381601234567"
               className={styles.ctaButton}
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >
-              <span className={styles.ctaIcon}><FiPhone /></span>
+              <span className={styles.ctaIcon}><Phone size={18} /></span>
               <span className={styles.ctaText}>060 123 4567</span>
               <div className={styles.ctaGlow}></div>
             </motion.a>
 
             {/* HAMBURGER */}
-            <button 
-              className={styles.menuToggle} 
+            <button
+              className={styles.menuToggle}
               onClick={() => setIsMobileMenuOpen(true)}
               aria-label="Open Menu"
             >
-              <FiMenu />
+              <Menu size={28} />
             </button>
           </div>
         </div>
@@ -107,24 +106,24 @@ export default function Navbar() {
       {/* MOBILE MENU OVERLAY */}
       <AnimatePresence>
         {isMobileMenuOpen && (
-          <motion.div 
+          <motion.div
             className={styles.mobileMenuOverlay}
             initial="closed"
             animate="open"
             exit="closed"
             variants={menuVariants}
           >
-            {/* Background Grid Pattern (Consistency with Hero) */}
+            {/* Background Grid Pattern */}
             <div className={styles.menuGrid}></div>
-            
+
             <div className={styles.mobileContent}>
               <div className={styles.mobileHeader}>
-                 <div className={styles.logoText}>
-                    tehno<span className={styles.logoAccent}>KRUG</span>
-                 </div>
-                 <button onClick={() => setIsMobileMenuOpen(false)} className={styles.closeBtn}>
-                   <FiX />
-                 </button>
+                <div className={styles.logoText}>
+                  tehno<span className={styles.logoAccent}>KRUG</span>
+                </div>
+                <button onClick={() => setIsMobileMenuOpen(false)} className={styles.closeBtn}>
+                  <X size={24} />
+                </button>
               </div>
 
               <div className={styles.mobileLinks}>
@@ -141,7 +140,7 @@ export default function Navbar() {
                       <span className={styles.mobileLinkNumber}>0{i + 1}</span>
                       <span className={styles.mobileLinkText}>{link.name}</span>
                     </div>
-                    <FiChevronRight className={styles.mobileArrow} />
+                    <ChevronRight className={styles.mobileArrow} />
                   </motion.a>
                 ))}
               </div>

@@ -2,7 +2,8 @@
 
 import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { FiShoppingCart, FiDollarSign, FiArrowRight } from 'react-icons/fi';
+// Lucide ikonice
+import { ShoppingCart, DollarSign } from 'lucide-react';
 import styles from './CTA.module.css';
 
 export default function CTA() {
@@ -79,13 +80,13 @@ export default function CTA() {
           >
             <button className={styles.primaryBtn}>
               <span className={styles.btnContent}>
-                <FiShoppingCart /> POGLEDAJ PONUDU
+                <ShoppingCart size={18} /> POGLEDAJ PONUDU
               </span>
               <div className={styles.btnGlow}></div>
             </button>
             
             <button className={styles.secondaryBtn}>
-              <FiDollarSign /> PROCENI MOJ UREĐAJ
+              <DollarSign size={18} /> PROCENI MOJ UREĐAJ
             </button>
           </motion.div>
 

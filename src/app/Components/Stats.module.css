@@ -1,9 +1,9 @@
-/* Stats.module.css */
+/* Stats.module.css - Light Mode */
 
 .statsSection {
   position: relative;
   padding: 100px 2rem;
-  background-color: #050505;
+  background-color: #ffffff; /* Čista bela pozadina */
   overflow: hidden;
   min-height: 100vh;
 }
@@ -15,11 +15,12 @@
   left: 0;
   width: 100%;
   height: 100%;
+  /* Tamna, ali suptilna mreža da bi se videla na belom */
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    linear-gradient(rgba(0, 0, 0, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
   background-size: 60px 60px;
-  mask-image: radial-gradient(circle at center, black 40%, transparent 90%);
+  mask-image: radial-gradient(circle at center, black 40%, transparent 95%);
   z-index: 0;
 }
 
@@ -29,7 +30,8 @@
   right: 10%;
   width: 500px;
   height: 500px;
-  background: radial-gradient(circle, rgba(118, 75, 162, 0.15), transparent 70%);
+  /* Nežna plava/ljubičasta mrlja, kao akvarel */
+  background: radial-gradient(circle, rgba(0, 114, 255, 0.08), rgba(189, 0, 255, 0.05), transparent 70%);
   filter: blur(80px);
   z-index: 0;
   pointer-events: none;
@@ -53,11 +55,11 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.5rem 1rem;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(0, 0, 0, 0.03); /* Svetlo siva */
+  border: 1px solid rgba(0, 0, 0, 0.08);
   border-radius: 50px;
   font-size: 0.8rem;
-  color: #00f2ff;
+  color: #0072ff; /* Tech Blue */
   margin-bottom: 1.5rem;
 }
 
@@ -65,12 +67,12 @@
   font-family: 'Orbitron', sans-serif;
   font-size: clamp(2rem, 5vw, 3.5rem);
   font-weight: 900;
-  color: white;
+  color: #111111; /* Crni naslov */
   line-height: 1.1;
 }
 
 .gradientText {
-  background: linear-gradient(135deg, #00c6ff 0%, #bd00ff 100%);
+  background: linear-gradient(135deg, #0072ff 0%, #00c6ff 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -97,7 +99,7 @@
 .timelineTrack {
   width: 100%;
   height: 100%;
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(0, 0, 0, 0.05); /* Siva traka */
   border-radius: 4px;
 }
 
@@ -106,16 +108,16 @@
   top: 0;
   left: 0;
   width: 100%;
-  height: 100%; /* Ovo kontrolise Framer Motion */
-  background: linear-gradient(180deg, #00f2ff, #bd00ff);
-  box-shadow: 0 0 15px rgba(0, 242, 255, 0.5);
+  height: 100%;
+  background: linear-gradient(180deg, #0072ff, #00c6ff);
+  box-shadow: 0 0 15px rgba(0, 114, 255, 0.4);
   border-radius: 4px;
 }
 
 .statsGrid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  column-gap: 8rem; /* Razmak za timeline */
+  column-gap: 8rem;
   row-gap: 4rem;
   width: 100%;
 }
@@ -126,7 +128,6 @@
   align-items: center;
 }
 
-/* Podesavanje levo/desno u odnosu na timeline */
 .gridItem:nth-child(odd) {
   justify-content: flex-end;
   text-align: right;
@@ -137,14 +138,14 @@
   text-align: left;
 }
 
-/* Timeline Konektori (Tackice) */
+/* Timeline Konektori */
 .timelineDot {
   position: absolute;
   top: 50%;
   width: 20px;
   height: 20px;
-  background: #050505;
-  border: 2px solid rgba(255, 255, 255, 0.2);
+  background: #ffffff; /* Bela pozadina */
+  border: 2px solid rgba(0, 0, 0, 0.1);
   border-radius: 50%;
   z-index: 5;
 }
@@ -163,8 +164,7 @@
   width: 100%;
   height: 100%;
   border-radius: 50%;
-  background: #00f2ff;
-  box-shadow: 0 0 10px #00f2ff;
+  background: #0072ff;
   transform: scale(0.6);
 }
 
@@ -178,14 +178,16 @@
 
 .statCardInner {
   position: relative;
-  background: linear-gradient(160deg, #121214 0%, #0a0a0c 100%);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  /* Clean White Look sa jakom senkom */
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.05);
   border-radius: 30px;
   padding: 2rem;
   overflow: hidden;
+  /* Shadow koji daje dubinu na beloj pozadini */
   box-shadow: 
-    0 20px 40px -10px rgba(0,0,0,0.5),
-    inset 0 0 0 1px rgba(255,255,255,0.05);
+    0 20px 50px -10px rgba(0, 0, 0, 0.1),
+    0 0 0 1px rgba(0, 0, 0, 0.02);
   min-height: 280px;
   display: flex;
   flex-direction: column;
@@ -193,9 +195,9 @@
 }
 
 /* Accent Borders */
-.blue { border-color: rgba(0, 198, 255, 0.3); }
-.purple { border-color: rgba(189, 0, 255, 0.3); }
-.cyan { border-color: rgba(0, 242, 255, 0.3); }
+.blue { border-bottom: 4px solid #0072ff; }
+.purple { border-bottom: 4px solid #bd00ff; }
+.cyan { border-bottom: 4px solid #00c6ff; }
 
 /* Screen Elements */
 .screenHeader {
@@ -205,11 +207,11 @@
   transform: translateX(-50%);
   display: flex;
   gap: 8px;
-  opacity: 0.3;
+  opacity: 0.1; /* Vrlo suptilno */
 }
 
-.cameraDot { width: 8px; height: 8px; background: #333; border-radius: 50%; }
-.speakerSlot { width: 40px; height: 8px; background: #333; border-radius: 4px; }
+.cameraDot { width: 8px; height: 8px; background: #000; border-radius: 50%; }
+.speakerSlot { width: 40px; height: 8px; background: #000; border-radius: 4px; }
 
 .homeIndicator {
   position: absolute;
@@ -218,7 +220,7 @@
   transform: translateX(-50%);
   width: 100px;
   height: 4px;
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(0, 0, 0, 0.1);
   border-radius: 2px;
 }
 
@@ -228,14 +230,14 @@
   left: 0;
   width: 100%;
   height: 100%;
-  background: linear-gradient(120deg, transparent 40%, rgba(255,255,255,0.03) 50%, transparent 60%);
+  background: linear-gradient(120deg, transparent 40%, rgba(255,255,255,0.4) 50%, transparent 60%);
   pointer-events: none;
 }
 
 /* Floating Widgets Animations */
 .widgetFloat2 {
   position: absolute;
-  background: rgba(255, 255, 255, 0.03);
+  background: rgba(0, 114, 255, 0.03); /* Veoma bledo plava */
   border-radius: 12px;
   z-index: 0;
 }
@@ -243,20 +245,21 @@
 .widgetFloat2 {
   bottom: 40px;
   left: -20px;
-  width: 80px;
-  height: 80px;
+  width: 100px;
+  height: 100px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(0, 242, 255, 0.05), transparent);
+  background: radial-gradient(circle, rgba(0, 114, 255, 0.08), transparent);
 }
 
 /* Content */
 .iconBox {
   font-size: 2.5rem;
-  color: white;
+  color: #0072ff; /* Ikone su sada u boji brenda */
   margin-bottom: 1.5rem;
   position: relative;
   z-index: 2;
-  filter: drop-shadow(0 0 10px rgba(0, 242, 255, 0.4));
+  /* Blagi glow iza ikone */
+  filter: drop-shadow(0 4px 10px rgba(0, 114, 255, 0.2));
 }
 
 .statContent {
@@ -268,15 +271,15 @@
   font-family: 'Orbitron', sans-serif;
   font-size: 3rem;
   font-weight: 700;
-  color: white;
+  color: #111111; /* Crni brojevi */
   line-height: 1;
   margin-bottom: 0.5rem;
 }
 
 .label {
   font-size: 1.1rem;
-  color: #ccc;
-  font-weight: 500;
+  color: #555; /* Tamno sivi label */
+  font-weight: 600;
   margin-bottom: 1rem;
 }
 
@@ -290,13 +293,14 @@
 
 .miniStat {
   font-size: 0.8rem;
-  color: #666;
-  background: rgba(0,0,0,0.3);
-  padding: 4px 10px;
+  color: #333;
+  background: rgba(0, 0, 0, 0.04);
+  padding: 6px 12px;
   border-radius: 20px;
   display: flex;
   align-items: center;
   gap: 5px;
+  font-weight: 500;
 }
 
 /* ===== RESPONSIVE ===== */
@@ -305,11 +309,11 @@
   .statsGrid {
     grid-template-columns: 1fr;
     column-gap: 0;
-    padding-left: 2rem; /* Mesto za timeline levo */
+    padding-left: 2rem;
   }
 
   .timelineContainer {
-    left: 20px; /* Pomeri timeline skroz levo */
+    left: 20px;
     transform: none;
   }
 
@@ -320,7 +324,7 @@
 
   .gridItem:nth-child(odd) .timelineDot,
   .gridItem:nth-child(even) .timelineDot {
-    left: -2rem; /* Prilagodi tackice da budu na liniji levo */
+    left: -2rem;
     right: auto;
     transform: translate(-50%, -50%);
   }

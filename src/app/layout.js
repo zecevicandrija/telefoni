@@ -1,5 +1,7 @@
 import { Montserrat, Orbitron } from 'next/font/google';
 import "./globals.css";
+import Navbar from './Components/Navbar';
+import Footer from './Components/Footer';
 
 // Montserrat - Glavni font za tekst (Podržava č, ć, š...)
 const montserrat = Montserrat({
@@ -10,7 +12,7 @@ const montserrat = Montserrat({
 });
 
 // Orbitron - Tech font za naslove
-const orbitron = Orbitron({ 
+const orbitron = Orbitron({
   variable: '--font-orbitron',
   subsets: ['latin'], // Orbitron ima ograničenu podršku, ali izgleda dobro za ENG/Brojeve
   weight: ['400', '500', '600', '700', '800', '900'],
@@ -33,7 +35,9 @@ export default function RootLayout({ children }) {
   return (
     <html lang="sr">
       <body className={`${montserrat.variable} ${orbitron.variable}`}>
-        {children}
+        <Navbar />
+        <main>{children}</main>
+        <Footer />
       </body>
     </html>
   );

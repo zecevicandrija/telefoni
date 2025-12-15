@@ -1,24 +1,21 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import {
-  FiCreditCard,
-  FiRefreshCw,
-  FiTruck,
-  FiAward,
-  FiShield,
-  FiArrowRight
-} from 'react-icons/fi';
-import { IoMdCheckmarkCircle } from 'react-icons/io';
-import {
-  BsLightningChargeFill,
-  BsShieldCheck,
-  BsBoxSeam,
-  BsCashStack
-} from 'react-icons/bs';
+// Lucide icons
+import { 
+  CreditCard, 
+  RefreshCw, 
+  ShieldCheck, 
+  CheckCircle,
+  Zap,
+  Banknote,
+  Shield,
+  Package,
+  ArrowRight
+} from 'lucide-react';
 import styles from './KupitiProdati.module.css';
 
-// Varijante za animaciju kontejnera (da se kartice učitavaju jedna po jedna)
+// Varijante za animaciju
 const containerVariants = {
   hidden: { opacity: 0 },
   visible: {
@@ -41,66 +38,67 @@ const cardVariants = {
 export default function KupitiProdati() {
   const whyBuyReasons = [
     {
-      icon: <FiCreditCard />,
+      icon: <CreditCard size={24} />,
       title: "Plaćanje na rate",
       description: "Do 12 rata bez kamate za korisnike Banca Intesa kartica.",
-      color: "#667eea"
+      color: "#0072ff" // Blue
     },
     {
-      icon: <BsShieldCheck />,
+      icon: <ShieldCheck size={24} />,
       title: "12 Meseci Garancije",
       description: "Potpuna sigurnost. Pokrivamo sve kvarove na uređaju.",
-      color: "#f093fb"
+      color: "#bd00ff" // Purple
     },
     {
-      icon: <FiRefreshCw />,
+      icon: <RefreshCw size={24} />,
       title: "14 Dana Povrat",
       description: "Niste zadovoljni? Vraćamo novac bez suvišnih pitanja.",
-      color: "#4facfe"
+      color: "#00c6ff" // Cyan
     },
     {
-      icon: <IoMdCheckmarkCircle />,
+      icon: <CheckCircle size={24} />,
       title: "Strogo Testirano",
       description: "Svaki uređaj prolazi kroz 90+ rigoroznih testova ispravnosti.",
-      color: "#43e97b"
+      color: "#00e676" // Green accent
     }
   ];
 
   const whySellReasons = [
     {
-      icon: <BsLightningChargeFill />,
+      icon: <Zap size={24} />,
       title: "Instant Procena",
       description: "Saznaj vrednost svog telefona za manje od 30 sekundi.",
-      color: "#ffd700"
+      color: "#f59e0b" // Gold/Orange
     },
     {
-      icon: <BsCashStack />,
+      icon: <Banknote size={24} />,
       title: "Isplata Odmah",
       description: "Novac leže na tvoj račun isti dan nakon provere uređaja.",
-      color: "#00f2ff"
+      color: "#00c6ff" // Blue
     },
     {
-      icon: <FiShield />,
+      icon: <Shield size={24} />,
       title: "Sigurnost",
       description: "Garantujemo dogovorenu cenu ako je uređaj kao u opisu.",
-      color: "#ff0080"
+      color: "#ff0055" // Pink/Red
     },
     {
-      icon: <BsBoxSeam />,
+      icon: <Package size={24} />,
       title: "Mi Plaćamo Poštarinu",
       description: "Pošalji nam uređaj besplatno ili ga donesi lično.",
-      color: "#7928ca"
+      color: "#7928ca" // Purple
     }
   ];
 
   return (
     <div className={styles.wrapper}>
-      {/* Background Ambience */}
+      {/* Background Ambience (Pastel Blobs) */}
+      <div className={styles.bgGrid}></div>
       <div className={styles.ambientGlowTop}></div>
       <div className={styles.ambientGlowBottom}></div>
 
       {/* ===== SECTION 1: KUPOVINA ===== */}
-      <section className={styles.section}>
+      <section className={styles.section} id="kupi">
         <div className={styles.container}>
           <motion.div 
             className={styles.header}
@@ -137,13 +135,15 @@ export default function KupitiProdati() {
                 variants={cardVariants}
                 whileHover={{ y: -10, transition: { duration: 0.3 } }}
               >
-                <div className={styles.iconWrapper} style={{ boxShadow: `0 0 20px ${item.color}40` }}>
+                <div className={styles.iconWrapper} style={{ background: `${item.color}10`, borderColor: `${item.color}30` }}>
                   <div className={styles.iconInner} style={{ color: item.color }}>
                     {item.icon}
                   </div>
                 </div>
                 <h3 className={styles.cardTitle}>{item.title}</h3>
                 <p className={styles.cardDesc}>{item.description}</p>
+                
+                {/* Blue/Cool Accent Border */}
                 <div className={styles.cardBorder} />
               </motion.div>
             ))}
@@ -154,7 +154,7 @@ export default function KupitiProdati() {
       {/* Divider */}
       <div className={styles.divider}>
         <div className={styles.dividerLine}></div>
-        <div className={styles.dividerIcon}><FiRefreshCw /></div>
+        <div className={styles.dividerIcon}><RefreshCw size={20} /></div>
         <div className={styles.dividerLine}></div>
       </div>
 
@@ -177,7 +177,7 @@ export default function KupitiProdati() {
               <span className={styles.gradientGreen}>BRZO & SIGURNO.</span>
             </h2>
             <p className={styles.subtitle}>
-              Bez cenkana, bez nalaženja sa kupcima po gradu. 
+              Bez cenkanja, bez nalaženja sa kupcima po gradu. 
               Mi smo tvoj siguran partner.
             </p>
           </motion.div>
@@ -196,7 +196,7 @@ export default function KupitiProdati() {
                 variants={cardVariants}
                 whileHover={{ y: -10, transition: { duration: 0.3 } }}
               >
-                <div className={styles.iconWrapper} style={{ boxShadow: `0 0 20px ${item.color}40` }}>
+                <div className={styles.iconWrapper} style={{ background: `${item.color}10`, borderColor: `${item.color}30` }}>
                   <div className={styles.iconInner} style={{ color: item.color }}>
                     {item.icon}
                   </div>
@@ -204,7 +204,7 @@ export default function KupitiProdati() {
                 <h3 className={styles.cardTitle}>{item.title}</h3>
                 <p className={styles.cardDesc}>{item.description}</p>
                 
-                {/* Special accent for Sell cards */}
+                {/* Green/Warm Accent Border */}
                 <div className={`${styles.cardBorder} ${styles.cardBorderGreen}`} />
               </motion.div>
             ))}
@@ -217,7 +217,7 @@ export default function KupitiProdati() {
             transition={{ delay: 0.5 }}
           >
             <button className={styles.ctaButton}>
-              Započni Procenu <FiArrowRight />
+              Započni Procenu <ArrowRight size={20} />
             </button>
             <p className={styles.disclaimer}>*Garantujemo isplatu ako uređaj odgovara opisu.</p>
           </motion.div>

@@ -9,9 +9,8 @@ import {
   useTransform,
   useScroll
 } from 'framer-motion';
-import { IoMdPhonePortrait } from 'react-icons/io';
-import { FiThumbsUp, FiTruck, FiActivity, FiCheck, FiCpu } from 'react-icons/fi';
-import { BsShieldCheck } from 'react-icons/bs';
+// Koristimo lucide-react kao u Navbaru radi konzistentnosti i izbegavanja gresaka
+import { Smartphone, ThumbsUp, Truck, Activity, Check, Cpu, ShieldCheck } from 'lucide-react';
 import styles from './Stats.module.css';
 
 // --- Animated Counter ---
@@ -82,7 +81,7 @@ function TiltCard({ children, index }) {
 export default function Stats() {
   const containerRef = useRef(null);
   
-  // Timeline logika: Prati skrolovanje kroz containerRef
+  // Timeline logika
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ["start end", "end center"]
@@ -100,7 +99,7 @@ export default function Stats() {
       suffix: '+', 
       label: 'Prodatih telefona', 
       subtext: 'Verifikovane transakcije', 
-      icon: <IoMdPhonePortrait />,
+      icon: <Smartphone size={40} />,
       accent: 'blue'
     },
     { 
@@ -108,7 +107,7 @@ export default function Stats() {
       suffix: '%', 
       label: 'Zadovoljnih klijenata', 
       subtext: 'Na osnovu 500+ recenzija', 
-      icon: <FiThumbsUp />,
+      icon: <ThumbsUp size={40} />,
       accent: 'purple'
     },
     { 
@@ -116,7 +115,7 @@ export default function Stats() {
       suffix: ' meseci', 
       label: 'Pisana Garancija', 
       subtext: 'Bez skrivenih mana', 
-      icon: <BsShieldCheck />,
+      icon: <ShieldCheck size={40} />,
       accent: 'cyan'
     },
     { 
@@ -124,7 +123,7 @@ export default function Stats() {
       suffix: 'h', 
       label: 'Ekspres Dostava', 
       subtext: 'Danas za sutra', 
-      icon: <FiTruck />,
+      icon: <Truck size={40} />,
       accent: 'blue'
     },
   ];
@@ -143,7 +142,7 @@ export default function Stats() {
           viewport={{ once: true }}
         >
           <div className={styles.pillBadge}>
-            <FiActivity /> STATISTIKA
+            <Activity size={16} /> STATISTIKA
           </div>
           <h2 className={styles.sectionTitle}>
             BROJEVI KOJI <br/>
@@ -206,7 +205,7 @@ export default function Stats() {
                       
                       <div className={styles.miniStatsRow}>
                         <div className={styles.miniStat}>
-                           <FiCheck size={12}/> {stat.subtext}
+                           <Check size={12}/> {stat.subtext}
                         </div>
                       </div>
                     </div>

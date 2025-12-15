@@ -1,0 +1,1077 @@
+/* detalji.module.css - Brutal Luxury Detail Page */
+
+.pageWrapper {
+    background-color: #f8f9fa;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* ===== Ambient Backgrounds ===== */
+.bgDecor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.gridPattern {
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    top: -50%;
+    left: -50%;
+    background-image:
+        linear-gradient(rgba(0, 0, 0, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 0, 0, 0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    transform: perspective(500px) rotateX(60deg);
+    opacity: 0.5;
+}
+
+.orb1,
+.orb2 {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.4;
+}
+
+.orb1 {
+    width: 50vw;
+    height: 50vw;
+    background: radial-gradient(circle, #0072ff, transparent);
+    top: -10%;
+    right: -20%;
+    animation: floatOrb 18s ease-in-out infinite;
+}
+
+.orb2 {
+    width: 40vw;
+    height: 40vw;
+    background: radial-gradient(circle, #bd00ff, transparent);
+    bottom: 0;
+    left: -15%;
+    animation: floatOrb 22s ease-in-out infinite reverse;
+}
+
+@keyframes floatOrb {
+
+    0%,
+    100% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    50% {
+        transform: translate(40px, -60px) scale(1.15);
+    }
+}
+
+/* ===== Main Container ===== */
+.mainContainer {
+    position: relative;
+    z-index: 2;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 100px 2rem 4rem 2rem;
+}
+
+/* ===== Back Link ===== */
+.backLink {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #666;
+    text-decoration: none;
+    margin-bottom: 3rem;
+    transition: color 0.2s;
+}
+
+.backLink:hover {
+    color: #0072ff;
+}
+
+/* ===== Hero Section ===== */
+.heroSection {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    margin-bottom: 5rem;
+}
+
+/* --- Left: Product Visual --- */
+.productVisual {
+    position: relative;
+    height: 600px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.circleBackdrop {
+    position: absolute;
+    width: 450px;
+    height: 450px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0, 114, 255, 0.08), transparent 70%);
+    border: 1px solid rgba(0, 114, 255, 0.1);
+    animation: pulse 5s ease-in-out infinite alternate;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+        opacity: 0.5;
+    }
+
+    100% {
+        transform: scale(1.1);
+        opacity: 0.8;
+    }
+}
+
+.productImage {
+    position: relative;
+    z-index: 5;
+    width: 300px;
+    height: auto;
+    filter: drop-shadow(0 40px 80px rgba(0, 0, 0, 0.3));
+    animation: floatPhone 4s ease-in-out infinite;
+}
+
+@keyframes floatPhone {
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(-2deg);
+    }
+
+    50% {
+        transform: translateY(-20px) rotate(2deg);
+    }
+}
+
+.floatingBadge {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 1rem 1.5rem;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+    font-weight: 700;
+    z-index: 10;
+}
+
+.badgeTop {
+    top: 10%;
+    right: 10%;
+    color: #0072ff;
+}
+
+.badgeBottom {
+    bottom: 15%;
+    left: 5%;
+    color: #111;
+}
+
+/* --- Right: Product Info --- */
+.productInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.brandName {
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: #888;
+    font-weight: 700;
+}
+
+.modelName {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 900;
+    line-height: 1.1;
+    color: #111;
+}
+
+.conditionBadge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    background: rgba(0, 114, 255, 0.1);
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #0072ff;
+    width: fit-content;
+}
+
+.priceSection {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.currentPrice {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 3rem;
+    font-weight: 900;
+    color: #111;
+}
+
+.oldPrice {
+    font-size: 1.5rem;
+    color: #999;
+    text-decoration: line-through;
+}
+
+.ctaButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    padding: 1.2rem 3rem;
+    background: #111;
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+    margin-top: 2rem;
+    width: fit-content;
+}
+
+.ctaButton:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 20px 50px rgba(0, 114, 255, 0.3);
+    background: #0072ff;
+}
+
+.ctaGlow {
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transform: skewX(-20deg);
+    animation: shine 4s infinite;
+}
+
+@keyframes shine {
+    0% {
+        left: -100%;
+    }
+
+    20% {
+        left: 150%;
+    }
+
+    100% {
+        left: 150%;
+    }
+}
+
+/* ===== Specs Section ===== */
+.specsSection {
+    margin-bottom: 5rem;
+}
+
+.sectionHeader {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 3rem;
+}
+
+.sectionTitle {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #111;
+}
+
+.specsGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.specCard {
+    background: white;
+    border-radius: 24px;
+    padding: 2rem;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.specCard:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0, 114, 255, 0.1);
+    border-color: rgba(0, 114, 255, 0.2);
+}
+
+.specIcon {
+    width: 50px;
+    height: 50px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #0072ff, #00c6ff);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+
+.specLabel {
+    font-size: 0.85rem;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.specValue {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #111;
+}
+
+/* ===== Warranty Section ===== */
+.warrantySection {
+    background: linear-gradient(135deg, #111 0%, #1a1a2e 100%);
+    border-radius: 40px;
+    padding: 4rem;
+    margin-bottom: 5rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.warrantyGlow {
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(0, 114, 255, 0.3), transparent);
+    filter: blur(80px);
+}
+
+.warrantyContent {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+.warrantyText h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 900;
+    color: white;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+}
+
+.warrantyText p {
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.7);
+    line-height: 1.6;
+    margin-bottom: 2rem;
+}
+
+.warrantyFeatures {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.warrantyFeature {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: white;
+    font-weight: 500;
+}
+
+.featureIcon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: rgba(0, 114, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #00c6ff;
+}
+
+.warrantyVisual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.warrantyBadge {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #0072ff, #00c6ff);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 20px 60px rgba(0, 114, 255, 0.4);
+}
+
+.warrantyNumber {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 4rem;
+    font-weight: 900;
+    color: white;
+    line-height: 1;
+}
+
+.warrantyLabel {
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.9);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* ===== Related Products ===== */
+.relatedSection {
+    margin-bottom: 4rem;
+}
+
+.relatedGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+/* ===== Info Sections ===== */
+.infoSection {
+    margin-bottom: 5rem;
+}
+
+.infoGrid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+}
+
+.infoCard {
+    background: white;
+    border-radius: 24px;
+    padding: 2rem;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s;
+}
+
+.infoCard:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 40px rgba(0, 114, 255, 0.1);
+    border-color: rgba(0, 114, 255, 0.15);
+}
+
+.infoCardHeader {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.infoCardIcon {
+    width: 50px;
+    height: 50px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+
+.infoCardIcon.green {
+    background: rgba(0, 200, 100, 0.1);
+    color: #00c864;
+}
+
+.infoCardIcon.blue {
+    background: rgba(0, 114, 255, 0.1);
+    color: #0072ff;
+}
+
+.infoCardIcon.purple {
+    background: rgba(189, 0, 255, 0.1);
+    color: #bd00ff;
+}
+
+.infoCardIcon.orange {
+    background: rgba(255, 150, 0, 0.1);
+    color: #ff9600;
+}
+
+.infoCardIcon.cyan {
+    background: rgba(0, 198, 255, 0.1);
+    color: #00c6ff;
+}
+
+.infoCardTitle {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #111;
+}
+
+.infoCardContent {
+    color: #555;
+    line-height: 1.7;
+    font-size: 0.95rem;
+}
+
+.infoCardContent p {
+    margin-bottom: 1rem;
+}
+
+.infoCardContent p:last-child {
+    margin-bottom: 0;
+}
+
+.infoCardContent strong {
+    color: #111;
+}
+
+.smallNote {
+    font-size: 0.8rem;
+    color: #888;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid #f0f0f0;
+}
+
+/* Condition Card - Special Styling */
+.conditionCard {
+    grid-column: 1 / -1;
+    background: linear-gradient(135deg, #f8f9fa 0%, #fff 100%);
+    border: 2px solid rgba(0, 114, 255, 0.1);
+}
+
+.conditionDetails {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.conditionItem {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem;
+    background: white;
+    border-radius: 12px;
+    border: 1px solid #eee;
+}
+
+.conditionItem span {
+    font-weight: 600;
+    color: #111;
+}
+
+.conditionItem.warning {
+    border-color: rgba(255, 150, 0, 0.3);
+    background: rgba(255, 150, 0, 0.05);
+}
+
+.conditionItem.success {
+    border-color: rgba(0, 200, 100, 0.3);
+    background: rgba(0, 200, 100, 0.05);
+}
+
+/* Payment Methods Card */
+.paymentMethods {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.paymentMethod {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    background: #f8f9fa;
+    border-radius: 12px;
+    font-weight: 500;
+}
+
+.paymentNumber {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #111;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+/* What's in the box */
+.boxContents {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+    flex-wrap: wrap;
+}
+
+.boxItem {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem;
+    background: #f8f9fa;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+/* Link Style */
+.infoLink {
+    color: #0072ff;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s;
+}
+
+.infoLink:hover {
+    color: #0050cc;
+    text-decoration: underline;
+}
+
+/* Availability Banner */
+.availabilityBanner {
+    background: linear-gradient(135deg, #00c864 0%, #00a050 100%);
+    border-radius: 20px;
+    padding: 1.5rem 2rem;
+    margin-bottom: 3rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: white;
+}
+
+.availabilityIcon {
+    width: 50px;
+    height: 50px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+
+.availabilityText {
+    flex: 1;
+}
+
+.availabilityText h4 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.1rem;
+    margin-bottom: 0.25rem;
+}
+
+.availabilityText p {
+    opacity: 0.9;
+    font-size: 0.95rem;
+}
+
+/* Disclaimer */
+.disclaimer {
+    background: #f8f9fa;
+    border-radius: 16px;
+    padding: 1.5rem;
+    margin-top: 3rem;
+    border-left: 4px solid #0072ff;
+}
+
+.disclaimer p {
+    font-size: 0.85rem;
+    color: #666;
+    line-height: 1.6;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 1024px) {
+    .heroSection {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 2rem;
+    }
+
+    .productVisual {
+        height: 350px;
+    }
+
+    .productImage {
+        width: 200px;
+    }
+
+    .productInfo {
+        align-items: center;
+    }
+
+    .warrantyContent {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .warrantyFeatures {
+        align-items: center;
+    }
+
+    .floatingBadge {
+        display: none;
+    }
+
+    .infoGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .conditionCard {
+        grid-column: 1;
+    }
+
+    .specsGrid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .mainContainer {
+        padding: 90px 1rem 2rem 1rem;
+    }
+
+    .backLink {
+        margin-bottom: 1.5rem;
+    }
+
+    .heroSection {
+        margin-bottom: 3rem;
+    }
+
+    .productVisual {
+        height: 300px;
+    }
+
+    .productImage {
+        width: 180px;
+    }
+
+    .circleBackdrop {
+        width: 280px;
+        height: 280px;
+    }
+
+    .modelName {
+        font-size: 1.8rem;
+    }
+
+    .brandName {
+        font-size: 0.85rem;
+    }
+
+    .currentPrice {
+        font-size: 2.2rem;
+    }
+
+    .oldPrice {
+        font-size: 1.2rem;
+    }
+
+    .ctaButton {
+        padding: 1rem 2rem;
+        font-size: 0.95rem;
+        width: 100%;
+        justify-content: center;
+    }
+
+    .specsSection {
+        margin-bottom: 3rem;
+    }
+
+    .specsGrid {
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+    }
+
+    .specCard {
+        padding: 1.5rem;
+        border-radius: 20px;
+    }
+
+    .specIcon {
+        width: 40px;
+        height: 40px;
+    }
+
+    .specValue {
+        font-size: 1.2rem;
+    }
+
+    .warrantySection {
+        padding: 2rem 1.5rem;
+        border-radius: 24px;
+        margin-bottom: 3rem;
+    }
+
+    .warrantyText h2 {
+        font-size: 1.5rem;
+    }
+
+    .warrantyText p {
+        font-size: 1rem;
+    }
+
+    .warrantyBadge {
+        width: 150px;
+        height: 150px;
+    }
+
+    .warrantyNumber {
+        font-size: 3rem;
+    }
+
+    .warrantyLabel {
+        font-size: 0.85rem;
+    }
+
+    .warrantyFeature {
+        font-size: 0.9rem;
+    }
+
+    .featureIcon {
+        width: 35px;
+        height: 35px;
+    }
+
+    /* Availability Banner */
+    .availabilityBanner {
+        flex-direction: column;
+        text-align: center;
+        padding: 1.5rem;
+        border-radius: 16px;
+        margin-bottom: 2rem;
+    }
+
+    .availabilityIcon {
+        width: 40px;
+        height: 40px;
+    }
+
+    .availabilityText h4 {
+        font-size: 1rem;
+    }
+
+    .availabilityText p {
+        font-size: 0.9rem;
+    }
+
+    /* Info Cards */
+    .infoSection {
+        margin-bottom: 3rem;
+    }
+
+    .infoGrid {
+        gap: 1.5rem;
+    }
+
+    .infoCard {
+        padding: 1.5rem;
+        border-radius: 20px;
+    }
+
+    .infoCardHeader {
+        margin-bottom: 1rem;
+    }
+
+    .infoCardIcon {
+        width: 40px;
+        height: 40px;
+        font-size: 1.2rem;
+    }
+
+    .infoCardTitle {
+        font-size: 1rem;
+    }
+
+    .infoCardContent {
+        font-size: 0.9rem;
+    }
+
+    .paymentMethods {
+        gap: 0.75rem;
+    }
+
+    .paymentMethod {
+        padding: 0.75rem;
+        font-size: 0.85rem;
+    }
+
+    .paymentNumber {
+        width: 25px;
+        height: 25px;
+        font-size: 0.75rem;
+    }
+
+    .smallNote {
+        font-size: 0.75rem;
+    }
+
+    .boxContents {
+        gap: 0.5rem;
+    }
+
+    .boxItem {
+        padding: 0.5rem 0.75rem;
+        font-size: 0.8rem;
+    }
+
+    .conditionDetails {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .conditionItem {
+        padding: 0.75rem;
+    }
+
+    .disclaimer {
+        padding: 1rem;
+        border-radius: 12px;
+    }
+
+    .disclaimer p {
+        font-size: 0.8rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .mainContainer {
+        padding: 80px 0.75rem 1.5rem 0.75rem;
+    }
+
+    .productVisual {
+        height: 250px;
+    }
+
+    .productImage {
+        width: 150px;
+    }
+
+    .circleBackdrop {
+        width: 220px;
+        height: 220px;
+    }
+
+    .modelName {
+        font-size: 1.5rem;
+    }
+
+    .currentPrice {
+        font-size: 1.8rem;
+    }
+
+    .priceSection {
+        flex-direction: column;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .specsGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .specCard {
+        flex-direction: row;
+        align-items: center;
+        gap: 1rem;
+        min-height: auto;
+        padding: 1rem;
+    }
+
+    .specIcon {
+        flex-shrink: 0;
+    }
+
+    .specLabel {
+        font-size: 0.75rem;
+    }
+
+    .specValue {
+        font-size: 1rem;
+    }
+
+    .warrantyBadge {
+        width: 120px;
+        height: 120px;
+    }
+
+    .warrantyNumber {
+        font-size: 2.5rem;
+    }
+
+    .warrantySection {
+        padding: 1.5rem 1rem;
+    }
+
+    .warrantyText h2 {
+        font-size: 1.3rem;
+    }
+
+    .sectionHeader {
+        margin-bottom: 1.5rem;
+    }
+
+    .sectionTitle {
+        font-size: 1.2rem;
+    }
+
+    .infoCard {
+        padding: 1.25rem;
+    }
+
+    .ctaButton {
+        padding: 0.9rem 1.5rem;
+        font-size: 0.9rem;
+        letter-spacing: 1px;
+    }
+}
